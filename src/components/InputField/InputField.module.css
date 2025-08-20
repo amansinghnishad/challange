@@ -1,0 +1,136 @@
+:root {
+  --if-radius: var(--radius-md, 8px);
+  --if-color-text: var(--color-text);
+  --if-color-bg: var(--color-surface);
+  --if-color-muted: var(--color-muted);
+  --if-color-border: var(--color-border);
+  --if-color-focus: var(--color-focus);
+  --if-color-danger: var(--color-danger);
+}
+
+.container {
+  display: grid;
+  gap: 6px;
+}
+
+.label {
+  font-size: 0.875rem;
+  color: var(--if-color-text);
+}
+
+.wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: var(--if-radius);
+  border: 1px solid var(--if-color-border);
+  background: var(--if-color-bg);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.wrapper:focus-within {
+  border-color: var(--if-color-focus);
+  box-shadow: 0 0 0 3px
+    color-mix(in srgb, var(--if-color-focus) 20%, transparent);
+}
+
+.input {
+  appearance: none;
+  background: transparent;
+  border: none;
+  outline: none;
+  width: 100%;
+  color: var(--if-color-text);
+}
+
+.input::placeholder {
+  color: var(--if-color-muted);
+}
+
+.iconBtn {
+  background: transparent;
+  border: none;
+  color: var(--if-color-muted);
+  cursor: pointer;
+  padding: 0 8px;
+}
+
+.iconBtn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid color-mix(in srgb, var(--if-color-muted) 35%, transparent);
+  border-top-color: var(--if-color-muted);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 8px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Variants */
+.variantFilled {
+  background: color-mix(in srgb, var(--if-color-muted) 8%, var(--if-color-bg));
+}
+.variantOutlined {
+  background: var(--if-color-bg);
+}
+.variantGhost {
+  border-color: transparent;
+  background: transparent;
+}
+
+/* Sizes */
+.sizeSm {
+  padding: 6px 8px;
+}
+.sizeSm .input {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.sizeMd {
+  padding: 8px 10px;
+}
+.sizeMd .input {
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
+.sizeLg {
+  padding: 12px 12px;
+}
+.sizeLg .input {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+}
+
+/* States */
+.disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.invalid {
+  border-color: var(--if-color-danger);
+}
+.invalid:focus-within {
+  box-shadow: 0 0 0 3px
+    color-mix(in srgb, var(--if-color-danger) 20%, transparent);
+}
+
+.helper {
+  color: var(--if-color-muted);
+  font-size: 0.8rem;
+}
+.error {
+  color: var(--if-color-danger);
+  font-size: 0.8rem;
+}

@@ -1,0 +1,56 @@
+.container {
+  width: 100%;
+}
+.tableWrapper {
+  width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md, 8px);
+  overflow: hidden;
+  background: var(--color-surface);
+}
+
+.header {
+  background: color-mix(in srgb, var(--color-muted) 10%, transparent);
+}
+.headerCell {
+  font-weight: 600;
+  text-align: left;
+}
+
+.row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  align-items: center;
+}
+.cell {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--color-border);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.row:last-child .cell {
+  border-bottom: none;
+}
+
+.cell {
+  color: var(--color-text);
+}
+
+.sortIcon {
+  margin-left: 6px;
+  opacity: 0.8;
+}
+
+.tableWrapper[aria-busy="true"] {
+  opacity: 0.7;
+}
+
+.empty {
+  text-align: center;
+}
+
+.rowSelected {
+  background: color-mix(in srgb, var(--color-focus) 12%, transparent);
+}

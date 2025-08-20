@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+/* Use class-based dark mode: applies when .dark is present on html/body/ancestor */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Optional: smooth color transitions */
+html {
+  color-scheme: light dark;
+}
+
+body {
+  @apply antialiased;
+}
+
+:root {
+  --color-bg: #ffffff;
+  --color-surface: #ffffff;
+  --color-text: #111827;
+  --color-muted: #6b7280;
+  --color-border: #e5e7eb;
+  --radius-md: 8px;
+  --color-focus: #2563eb;
+  --color-danger: #dc2626;
+}
+
+.dark {
+  --color-bg: #0b0f14;
+  --color-surface: #0f172a;
+  --color-text: #e5e7eb;
+  --color-muted: #9ca3af;
+  --color-border: #374151;
+  --color-focus: #3b82f6;
+  --color-danger: #ef4444;
+}
